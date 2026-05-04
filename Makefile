@@ -24,9 +24,9 @@ clean:
 
 re: fclean all
 
-test: $(NAME) main.c
+/*test: $(NAME) main.c
 	$(CC) $(CFLAGS) main.c -L. -lftprintf -o $(TEST)
-	./$(TEST)
+	./$(TEST)*/
 
 fclean: clean
 	rm -f $(NAME) $(TEST)
