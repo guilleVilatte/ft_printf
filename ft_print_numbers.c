@@ -3,72 +3,109 @@
 /*                                                        :::      ::::::::   */
 /*   ft_print_numbers.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: guvilatt <guvilatt@student.42barcelona.co  +#+  +:+       +#+        */
+/*   By: guvilatt <guvilatt@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/04 19:01:40 by guvilatt          #+#    #+#             */
-/*   Updated: 2026/05/04 19:01:42 by guvilatt         ###   ########.fr       */
+/*   Created: 2026/05/06 15:36:05 by guvilatt          #+#    #+#             */
+/*   Updated: 2026/05/11 14:06:43 by guvilatt         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_putnbr_rec(long n)
+static int	ft_nlen(int n)
 {
-	int		count;
-	char	digit;
+	int		i;
+	long	nb;
 
-	count = 0;
-	if (n >= 10)
+	i = 0;
+	nb = (long) n;
+	if (nb < 0)
 	{
-		count += ft_putnbr_rec(n / 10);
-		if (count < 0)
-			return (-1);
+		i++;
+		nb = -nb;
 	}
-	digit = (char)('0' + (n % 10));
-	if (write(1, &digit, 1) < 0)
-		return (-1);
-	return (count + 1);
+	while (nb > 9)
+	{
+		nb = nb / 10;
+		i++;
+	}
+	i++;
+	return (i);
+}
+
+static char	*ft_itoa(int n)
+{
+	int		nlen;
+	char	*ptr;
+	long	nb;
+
+	nlen = ft_nlen(n);
+	nb = (long) n;
+	ptr = malloc(nlen + 1);
+	if (!ptr)
+		return (NULL);
+	ptr[nlen] = '\0';
+	nlen--;
+	if (nb < 0)
+	{
+		ptr[0] = '-';
+		nb = -nb;
+	}
+	while ((nlen > 0 && n < 0) || (nlen >= 0 && n >= 0))
+	{
+		ptr[nlen] = nb % 10 + '0';
+		nb = nb / 10;
+		nlen--;
+	}
+	return (ptr);
 }
 
 int	ft_print_nbr(int n)
 {
-	long	nb;
+	char	*ptr;
 	int		count;
 
-	nb = (long)n;
-	count = 0;
-	if (nb < 0)
-	{
-		if (write(1, "-", 1) < 0)
-			return (-1);
-		count++;
-		nb = -nb;
-	}
-	count += ft_putnbr_rec(nb);
-	if (count < 0)
-		return (-1);
+	ptr = ft_itoa(n);
+	count = ft_print_str(ptr);
+	free(ptr);
 	return (count);
 }
 
-static int	ft_putunbr_rec(unsigned int n)
+static char	*ft_utoa(unsigned int n)
 {
-	int		count;
-	char	digit;
+	unsigned int	nb;
+	char			*ptr;
+	int				nlen;
 
-	count = 0;
-	if (n >= 10)
+	nb = n;
+	nlen = 0;
+	while (nb > 9)
 	{
-		count += ft_putunbr_rec(n / 10);
-		if (count < 0)
-			return (-1);
+		nb = nb / 10;
+		nlen++;
 	}
-	digit = (char)('0' + (n % 10));
-	if (write(1, &digit, 1) < 0)
-		return (-1);
-	return (count + 1);
+	nlen++;
+	ptr = malloc(nlen + 1);
+	if (!ptr)
+		return (NULL);
+	ptr[nlen] = '\0';
+	nlen--;
+	while (nlen >= 0)
+	{
+		ptr[nlen] = n % 10 + '0';
+		n = n / 10;
+		nlen--;
+	}
+	return (ptr);
 }
 
 int	ft_print_unsigned(unsigned int n)
 {
-	return (ft_putunbr_rec(n));
+	char	*ptr;
+	int		count;
+
+	ptr = ft_utoa(n);
+	count = ft_print_str(ptr);
+	free(ptr);
+	return (count);
 }

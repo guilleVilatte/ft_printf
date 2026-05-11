@@ -1,13 +1,23 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: guvilatt <guvilatt@student.42barcelon      +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/05/11 13:55:16 by guvilatt          #+#    #+#              #
+#    Updated: 2026/05/11 14:19:40 by guvilatt         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 NAME	= libftprintf.a
 TEST	= test_printf
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 AR		= ar rcs
 
-SRC		= ft_printf.c \
-		  ft_print_chars.c \
-		  ft_print_numbers.c \
-		  ft_print_hex.c
+SRC		= ft_printf.c ft_print_chars.c \
+		  ft_print_numbers.c ft_print_hex.c \
 
 OBJ		= $(SRC:.c=.o)
 
@@ -24,9 +34,9 @@ clean:
 
 re: fclean all
 
-/*test: $(NAME) main.c
+test: $(NAME) main.c
 	$(CC) $(CFLAGS) main.c -L. -lftprintf -o $(TEST)
-	./$(TEST)*/
+	./$(TEST)
 
 fclean: clean
 	rm -f $(NAME) $(TEST)

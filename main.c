@@ -34,6 +34,8 @@ static void	run_case_hex_ptr_percent(void)
 
 	value = 255;
 	ptr = &value;
+	ft_printf(" %p %p ", 0, 0);
+//	printf(" %p %p ", 0, 0);
 	ft_count = ft_printf("FT  : %x %X %p %%\n", value, value, ptr);
 	std_count = printf("STD : %x %X %p %%\n", value, value, ptr);
 	printf("count -> ft:%d | std:%d\n\n", ft_count, std_count);
@@ -45,5 +47,9 @@ int	main(void)
 	run_case_char_str();
 	run_case_numbers();
 	run_case_hex_ptr_percent();
+	ft_printf("Hola %s, tienes %d años\n", "Ana", 25);
+	printf("Hola %s, tienes %d años\n", "Ana", 25);
+	ft_printf("Ana", 25, "Hola %s, tienes %d años\n");
+	ft_printf("%z");
 	return (0);
 }

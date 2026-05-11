@@ -6,16 +6,11 @@
 /*   By: guvilatt <guvilatt@student.42barcelona.co  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/04 19:00:43 by guvilatt          #+#    #+#             */
-/*   Updated: 2026/05/04 19:00:45 by guvilatt         ###   ########.fr       */
+/*   Updated: 2026/05/11 15:04:04 by guvilatt         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
-static int	ft_putchar_fd(char c)
-{
-	return ((int)write(1, &c, 1));
-}
 
 static int	ft_handle_format(char spec, va_list args)
 {
@@ -34,7 +29,7 @@ static int	ft_handle_format(char spec, va_list args)
 	if (spec == 'X')
 		return (ft_print_hex(va_arg(args, unsigned int), 1));
 	if (spec == '%')
-		return (ft_putchar_fd('%'));
+		return (ft_print_char('%'));
 	return (0);
 }
 
@@ -57,7 +52,7 @@ int	ft_printf(const char *format, ...)
 		else if (format[i] == '%')
 			printed = 0;
 		else
-			printed = ft_putchar_fd(format[i]);
+			printed = ft_print_char(format[i]);
 		if (printed < 0)
 			return (va_end(args), -1);
 		count += printed;

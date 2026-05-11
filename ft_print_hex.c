@@ -3,62 +3,50 @@
 /*                                                        :::      ::::::::   */
 /*   ft_print_hex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: guvilatt <guvilatt@student.42barcelona.co  +#+  +:+       +#+        */
+/*   By: guvilatt <guvilatt@student.42barcelon      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/05/04 19:01:20 by guvilatt          #+#    #+#             */
-/*   Updated: 2026/05/04 19:01:23 by guvilatt         ###   ########.fr       */
+/*   Created: 2026/05/11 13:54:17 by guvilatt          #+#    #+#             */
+/*   Updated: 2026/05/11 16:08:25 by guvilatt         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_puthex_rec(unsigned long n, const char *base)
+int	ft_print_hex(unsigned int n, int uppercase)
 {
-	int		count;
-	char	c;
+	int	count;
 
 	count = 0;
 	if (n >= 16)
-	{
-		count += ft_puthex_rec(n / 16, base);
-		if (count < 0)
-			return (-1);
-	}
-	c = base[n % 16];
-	if (write(1, &c, 1) < 0)
-		return (-1);
-	return (count + 1);
+		count += ft_print_hex(n / 16, uppercase);
+	if (uppercase)
+		count += ft_print_char("0123456789ABCDEF"[n % 16]);
+	else
+		count += ft_print_char("0123456789abcdef"[n % 16]);
+	return (count);
 }
 
-int	ft_print_hex(unsigned int n, int uppercase)
+int	ft_print_hex_ptr(unsigned long n)
 {
-	const char	*base;
+	int	count;
 
-	if (uppercase)
-		base = "0123456789ABCDEF";
-	else
-		base = "0123456789abcdef";
-	return (ft_puthex_rec((unsigned long)n, base));
+	count = 0;
+	if (n >= 16)
+		count += ft_print_hex_ptr(n / 16);
+	count += ft_print_char("0123456789abcdef"[n % 16]);
+	return (count);
 }
 
 int	ft_print_ptr(void *ptr)
 {
-	unsigned long	addr;
+	unsigned long	n;
 	int				count;
 
-	addr = (unsigned long)ptr;
+	if (!ptr)
+		return ((int)write(1, "(nil)", 5));
 	count = 0;
-	if (write(1, "0x", 2) < 0)
-		return (-1);
-	count += 2;
-	if (addr == 0)
-	{
-		if (write(1, "0", 1) < 0)
-			return (-1);
-		return (count + 1);
-	}
-	count += ft_puthex_rec(addr, "0123456789abcdef");
-	if (count < 0)
-		return (-1);
+	n = (unsigned long)ptr;
+	count += ft_print_str("0x");
+	count += ft_print_hex_ptr(n);
 	return (count);
 }
